@@ -30,8 +30,12 @@ else if test -e /usr/bin/bat
 	alias cat="bat -pp --theme=ansi"
 end
 
+set vim vim
 if test -e /usr/bin/nvim
-	alias vim="nvim"
+	set vim "nvim"
+end
+if test -e /run/current-system/sw/bin/nvim
+	set vim "nvim"
 end
 
 # Misc aliases
@@ -41,8 +45,8 @@ alias du="du -h"
 alias egrep="egrep --color=auto"
 alias free="free -h"
 alias py=python3
-alias vi="vim -p"
-alias vim="vim -p"
+alias vi="$vim -p"
+alias vim="$vim -p"
 alias rg='rg --sort-files'
 alias gg='git grep'
 alias top='htop'
