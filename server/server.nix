@@ -21,7 +21,9 @@
     hugo
     neovim
     optipng
+    pstree
     pwgen
+    python3
     ripgrep
     sqlite
     syncthing
@@ -41,9 +43,11 @@
     6697   # IRC
     31389  # Minecraft
     8082   # Seafile
+    22000  # Syncthing
   ];
   networking.firewall.allowedUDPPorts = [
     24454  # Minecraft voice chat
+    22000  # Syncthing
   ];
 
   # Automatic updates
@@ -58,12 +62,13 @@
   nix.gc = {
     automatic = true;
     dates = "daily";
-    options = "--delete-older-than 10d";
+    options = "--delete-older-than 4d";
   };
   nix.optimise = {
     automatic = true;
     dates = "weekly";
   };
+  services.journald.settings.Journal.SystemMaxUse = "400M";
 
   # User management
   programs.fish.enable = true;
@@ -256,7 +261,7 @@
     serviceConfig = {
       User = "minecraft";
       Group = "users";
-      ExecStart = "/run/current-system/sw/bin/java -Xmx1536M -jar ../fabric-server-mc.26.3-loader.0.19.5-launcher.1.1.2.jar nogui";
+      ExecStart = "/run/current-system/sw/bin/java -Xmx2048M -jar ../fabric-server-mc.26.3-loader.0.19.5-launcher.1.1.2.jar nogui";
       WorkingDirectory = "/home/minecraft/data";
       StandardInput = "socket";
       StandardOutput = "journal";
